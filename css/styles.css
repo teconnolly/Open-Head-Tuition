@@ -84,7 +84,7 @@ h2, .section-title { font-size: clamp(3rem, 6vw, 5.4rem); max-width: 16ch; }
   background: rgba(235, 230, 220, 0.94);
   border-bottom: 2px solid var(--ink);
 }
-.brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; margin-right: auto; }
+.brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; margin-right: auto; transition: opacity 0.45s ease; }
 .brand-mark { width: 42px; height: 42px; }
 .brand-type { display: flex; flex-direction: column; line-height: 1.05; }
 .brand-type strong {
@@ -101,9 +101,28 @@ h2, .section-title { font-size: clamp(3rem, 6vw, 5.4rem); max-width: 16ch; }
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.45s ease;
 }
-.nav-panel a[aria-current="true"],
-.nav-panel a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--ink); }
+.nav-panel a span {
+  display: inline-block;
+  padding-bottom: 0.22rem;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-panel a:hover span,
+.nav-panel a:focus-visible span,
+.nav-panel a[aria-current="true"] span,
+.nav-panel a[aria-current="page"] span { background-size: 100% 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .brand:hover { opacity: 0.68; }
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 1221px) {
+  .nav-panel a:hover,
+  .nav-panel a:focus-visible { transform: translateY(-2px); }
+}
 .nav-toggle {
   display: none;
   background: transparent;
@@ -147,8 +166,10 @@ h1 .ghost {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-size: 0.82rem;
+  box-shadow: 0 0 0 transparent;
+  transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.btn:hover { background: transparent; color: var(--ink); transform: translate(-2px, -2px); box-shadow: var(--shadow); }
+.btn:hover, .nav-toggle:hover { background: transparent; color: var(--ink); transform: translate(-2px, -2px); box-shadow: var(--shadow); }
 .btn-ghost { background: transparent; color: var(--ink); }
 .btn-ghost:hover { background: var(--ink); color: var(--paper); }
 .btn-light { background: var(--paper); color: var(--ink); border-color: var(--paper); }
@@ -268,7 +289,9 @@ h1 .ghost {
   text-transform: uppercase;
   font-weight: 700;
   font-size: 0.78rem;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
+.toggle button:hover:not([aria-pressed="true"]) { background: rgba(246, 243, 236, 0.16); }
 .toggle button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
 
 .calendar, .slot-panel { border: 1px solid var(--line-light); padding: 1rem; }
@@ -278,6 +301,7 @@ h1 .ghost {
   background: transparent;
   color: var(--paper);
   border: 1px solid var(--line-light);
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
 }
 .cal-head button {
   min-width: 4.5rem;
@@ -288,6 +312,7 @@ h1 .ghost {
   font-weight: 700;
 }
 .cal-head button:disabled { opacity: 0.35; cursor: default; }
+.cal-head button:not(:disabled):hover { background: rgba(246, 243, 236, 0.16); }
 .weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem; }
 .weekdays { margin-bottom: 0.35rem; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7; }
 .weekdays span, .day { text-align: center; }
@@ -303,6 +328,7 @@ h1 .ghost {
 .day .num { font-family: var(--display); font-size: clamp(1.2rem, 2vw, 1.7rem); line-height: 1; }
 .day .count { font-size: 0.62rem; letter-spacing: 0.06em; text-transform: uppercase; }
 .day.open { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.day.open:not(.selected):hover { background: var(--paper-2); }
 .day.selected { outline: 3px solid var(--paper); outline-offset: 2px; }
 .day.full { opacity: 0.45; }
 .day.shut, .day.pad { opacity: 0.28; }
@@ -322,9 +348,11 @@ h1 .ghost {
   border: 1px solid var(--line-light);
   min-height: 48px;
   padding: 0.55rem 0.8rem;
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
 }
 .slot small { letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.68rem; }
 .slot.open { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.slot.open:not(.selected):hover { background: var(--paper-2); }
 .slot.selected { box-shadow: inset 0 0 0 3px var(--ink); }
 .slot:disabled { opacity: 0.4; cursor: default; }
 
@@ -371,7 +399,9 @@ h1 .ghost {
   text-transform: uppercase;
   font-size: 0.72rem;
   font-weight: 700;
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
 }
+.hold button:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 
 .starter-note { max-width: 38rem; margin: -0.6rem 0 1.5rem; color: var(--ash); }
 .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
@@ -460,7 +490,16 @@ h1 .ghost {
 .contact { background: var(--paper-2); }
 .contact-grid .lede.tight { margin-top: 1rem; max-width: 36rem; }
 .email-line { margin-top: 1.4rem; font-family: var(--display); font-size: clamp(2rem, 4vw, 3rem); line-height: 0.9; }
-.email-line a { text-decoration: none; }
+.email-line a {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.email-line a:hover,
+.email-line a:focus-visible { background-size: 100% 2px; }
 .where { margin-top: 0.7rem; color: var(--ash); }
 .success { border: 2px solid var(--ink); padding: 1.4rem; display: grid; gap: 0.8rem; align-content: start; }
 .success h3 { font-family: var(--display); font-size: 3rem; font-weight: 400; }
@@ -494,7 +533,10 @@ dialog p { margin: 0; padding: 0.9rem 1rem 1.1rem; }
   text-transform: uppercase;
   font-weight: 700;
   font-size: 0.72rem;
+  box-shadow: 0 0 0 transparent;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.lightbox-close:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
 #lightbox { position: relative; }
 
 @media (max-width: 980px) {
@@ -524,6 +566,8 @@ dialog p { margin: 0; padding: 0.9rem 1rem 1.1rem; }
   }
   .nav-panel.open { display: flex; }
   .nav-panel a { padding: 0.75rem var(--pad); width: 100%; }
+  .nav-panel a:hover,
+  .nav-panel a:focus-visible { background: rgba(16, 16, 14, 0.06); }
 }
 
 @media (max-width: 820px) {
@@ -541,6 +585,22 @@ dialog p { margin: 0; padding: 0.9rem 1rem 1.1rem; }
   .poster-mark .arcs,
   .poster-kicker,
   .poster-name { animation: none; }
-  .shot img, .btn { transition: none; }
-  .btn:hover { transform: none; }
+  .shot img,
+  .btn,
+  .nav-toggle,
+  .nav-panel a,
+  .nav-panel a span,
+  .toggle button,
+  .cal-head button,
+  .day,
+  .slot,
+  .hold button,
+  .lightbox-close,
+  .email-line a,
+  .brand { transition: none; }
+  .btn:hover,
+  .nav-toggle:hover,
+  .nav-panel a:hover,
+  .nav-panel a:focus-visible,
+  .lightbox-close:hover { transform: none; }
 }
