@@ -260,7 +260,12 @@ h1 .ghost {
 .pillars li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.8rem; padding-top: 0.8rem; border-top: 1px solid var(--line); }
 .pillars strong { font-family: var(--display); font-size: 1.8rem; font-weight: 400; letter-spacing: 0.04em; }
 
-.mark-grid img { width: min(100%, 420px); justify-self: center; filter: invert(1); }
+#about .mark-grid {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-top: clamp(2rem, 4vw, 3.25rem);
+  border-top: 2px solid var(--ink);
+}
+.mark-grid img { width: min(100%, 420px); justify-self: center; }
 .rules { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1.2rem; }
 .rules li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; }
 .rules span { font-family: var(--display); font-size: 2rem; line-height: 0.9; }
